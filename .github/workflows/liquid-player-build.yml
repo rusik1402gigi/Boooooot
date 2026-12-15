@@ -1,0 +1,95 @@
+
+name: Liquid Player Build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build iOS App
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Xcode project
+        run: |
+          set -e
+
+          mkdir -p LiquidPlayer.xcodeproj/xcshareddata/xcschemes
+          mkdir -p LiquidPlayer/Models
+          mkdir -p LiquidPlayer/Services
+          mkdir -p LiquidPlayer/Views
+          mkdir -p LiquidPlayer/Components
+          mkdir -p LiquidPlayer/Assets.xcassets
+
+          cp project.pbxproj LiquidPlayer.xcodeproj/project.pbxproj
+          cp LiquidPlayer.xcscheme LiquidPlayer.xcodeproj/xcshareddata/xcschemes/LiquidPlayer.xcscheme
+
+          # Main application entry point
+          cp LiquidPlayerApp.swift LiquidPlayer/
+
+          # Models
+          cp Track.swift LiquidPlayer/Models/
+
+          # Services
+          cp LibraryStore.swift LiquidPlayer/Services/
+          cp AudioLibraryService.swift LiquidPlayer/Services/
+          cp PlaybackManager.swift LiquidPlayer/Services/
+
+          # Views
+          cp ContentView.swift LiquidPlayer/Views/
+          cp LibraryViews.swift LiquidPlayer/Views/
+          cp PlaylistDetailView.swift LiquidPlayer/Views/
+          cp SearchFavoritesSettings.swift LiquidPlayer/Views/
+          cp PlayerView.swift LiquidPlayer/Views/
+
+          # Components
+          cp LiquidGlass.swift LiquidPlayer/Components/
+
+          # App resources
+          cp Info.plist LiquidPlayer/
+
+          if [ -d Assets.xcassets ]; then
+            cp -R Assets.xcassets/. LiquidPlayer/Assets.xcassets/
+          elif [ -f Contents.json ]; then
+            cp Contents.json LiquidPlayer/Assets.xcassets/Contents.json
+          fi
+
+      - name: Build iOS Simulator app
+        run: |
+          set -e
+
+          xcodebuild \
+            -project LiquidPlayer.xcodeproj \
+            -scheme LiquidPlayer \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package application
+        run: |
+          set -e
+
+          APP=$(find build/Build/Products -name "*.app" -type d -print -quit)
+
+          if [ -z "$APP" ]; then
+            echo "App not found"
+            exit 1
+          fi
+
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$APP" LiquidPlayer-Simulator.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiquidPlayer-iOS-Build
+          path: LiquidPlayer-Simulator.zip
