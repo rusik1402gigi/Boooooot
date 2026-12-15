@@ -1,0 +1,53 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+000000000000000000000001 /* LiquidPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidPlayerApp.swift; sourceTree = "<group>"; };
+00000000000000000000000F /* LiquidPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000001 /* LiquidPlayerApp.swift */; };
+000000000000000000000002 /* Track.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Track.swift; sourceTree = "<group>"; };
+000000000000000000000010 /* Track.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000002 /* Track.swift */; };
+000000000000000000000003 /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
+000000000000000000000011 /* LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000003 /* LibraryStore.swift */; };
+000000000000000000000004 /* AudioLibraryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioLibraryService.swift; sourceTree = "<group>"; };
+000000000000000000000012 /* AudioLibraryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000004 /* AudioLibraryService.swift */; };
+000000000000000000000005 /* PlaybackManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackManager.swift; sourceTree = "<group>"; };
+000000000000000000000013 /* PlaybackManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000005 /* PlaybackManager.swift */; };
+000000000000000000000006 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+000000000000000000000014 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000006 /* ContentView.swift */; };
+000000000000000000000007 /* LibraryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViews.swift; sourceTree = "<group>"; };
+000000000000000000000015 /* LibraryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000007 /* LibraryViews.swift */; };
+000000000000000000000008 /* PlaylistDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistDetailView.swift; sourceTree = "<group>"; };
+000000000000000000000016 /* PlaylistDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000008 /* PlaylistDetailView.swift */; };
+000000000000000000000009 /* SearchFavoritesSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchFavoritesSettings.swift; sourceTree = "<group>"; };
+000000000000000000000017 /* SearchFavoritesSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000009 /* SearchFavoritesSettings.swift */; };
+00000000000000000000000A /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
+000000000000000000000018 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000A /* PlayerView.swift */; };
+00000000000000000000000B /* LiquidGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlass.swift; sourceTree = "<group>"; };
+000000000000000000000019 /* LiquidGlass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000B /* LiquidGlass.swift */; };
+00000000000000000000000C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+00000000000000000000000D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+00000000000000000000000E /* LiquidPlayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiquidPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+00000000000000000000001A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000C /* Assets.xcassets */; };
+00000000000000000000001B /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( 00000000000000000000000F /* LiquidPlayerApp.swift in Sources */, 000000000000000000000010 /* Track.swift in Sources */, 000000000000000000000011 /* LibraryStore.swift in Sources */, 000000000000000000000012 /* AudioLibraryService.swift in Sources */, 000000000000000000000013 /* PlaybackManager.swift in Sources */, 000000000000000000000014 /* ContentView.swift in Sources */, 000000000000000000000015 /* LibraryViews.swift in Sources */, 000000000000000000000016 /* PlaylistDetailView.swift in Sources */, 000000000000000000000017 /* SearchFavoritesSettings.swift in Sources */, 000000000000000000000018 /* PlayerView.swift in Sources */, 000000000000000000000019 /* LiquidGlass.swift in Sources */ ); runOnlyForDeploymentPostprocessing = 0; };
+00000000000000000000001C /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+00000000000000000000001D /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000001A /* Assets.xcassets in Resources */,); runOnlyForDeploymentPostprocessing = 0; };
+00000000000000000000001E = {isa = PBXGroup; children = (00000000000000000000001F, 000000000000000000000020,); sourceTree = "<group>"; };
+00000000000000000000001F /* LiquidPlayer */ = {isa = PBXGroup; children = (000000000000000000000001, 000000000000000000000021, 000000000000000000000022, 000000000000000000000023, 000000000000000000000024, 00000000000000000000000C, 00000000000000000000000D,); path = LiquidPlayer; sourceTree = "<group>"; };
+000000000000000000000020 /* Products */ = {isa = PBXGroup; children = (00000000000000000000000E,); name = Products; sourceTree = "<group>"; };
+000000000000000000000021 /* Models */ = {isa = PBXGroup; children = (000000000000000000000002,); path = Models; sourceTree = "<group>"; };
+000000000000000000000022 /* Services */ = {isa = PBXGroup; children = (000000000000000000000003, 000000000000000000000004, 000000000000000000000005,); path = Services; sourceTree = "<group>"; };
+000000000000000000000023 /* Views */ = {isa = PBXGroup; children = (000000000000000000000006, 000000000000000000000007, 000000000000000000000008, 000000000000000000000009, 00000000000000000000000A,); path = Views; sourceTree = "<group>"; };
+000000000000000000000024 /* Components */ = {isa = PBXGroup; children = (00000000000000000000000B,); path = Components; sourceTree = "<group>"; };
+000000000000000000000025 /* LiquidPlayer */ = {isa = PBXNativeTarget; buildConfigurationList = 00000000000000000000002C; buildPhases = (00000000000000000000001B, 00000000000000000000001C, 00000000000000000000001D,); buildRules = (); dependencies = (); name = LiquidPlayer; productName = LiquidPlayer; productReference = 00000000000000000000000E; productType = "com.apple.product-type.application"; };
+000000000000000000000026 /* Project object */ = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 2700; TargetAttributes = { 000000000000000000000025 = {CreatedOnToolsVersion = 27.0; LastSwiftMigration = 2700;};}; }; buildConfigurationList = 00000000000000000000002B; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = 00000000000000000000001E; productRefGroup = 000000000000000000000020; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000025,); };
+000000000000000000000027 /* Project Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_USER_SCRIPT_SANDBOXING = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+000000000000000000000028 /* Project Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; ENABLE_NS_ASSERTIONS = NO; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+000000000000000000000029 /* Target Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = LiquidPlayer/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.liquidplayer; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+00000000000000000000002A /* Target Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = LiquidPlayer/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.liquidplayer; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+00000000000000000000002B /* Project configuration list */ = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000027, 000000000000000000000028,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+00000000000000000000002C /* Target configuration list */ = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000029, 00000000000000000000002A,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+ };
+ rootObject = 000000000000000000000026 /* Project object */;
+}
