@@ -1,0 +1,128 @@
+
+name: Liquid Player Build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Liquid Player for iOS
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Xcode project structure
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "Checking project files..."
+
+          REQUIRED_FILES=(
+            project.pbxproj
+            LiquidPlayer.xcscheme
+            LiquidPlayerApp.swift
+            Track.swift
+            LibraryStore.swift
+            AudioLibraryService.swift
+            PlaybackManager.swift
+            ContentView.swift
+            LibraryViews.swift
+            PlaylistDetailView.swift
+            SearchFavoritesSettings.swift
+            PlayerView.swift
+            LiquidGlass.swift
+            Info.plist
+          )
+
+          for FILE in "${REQUIRED_FILES[@]}"; do
+            if [ ! -f "$FILE" ]; then
+              echo "::error::Missing required file: $FILE"
+              exit 1
+            fi
+          done
+
+          mkdir -p LiquidPlayer.xcodeproj/xcshareddata/xcschemes
+          mkdir -p LiquidPlayer/Models
+          mkdir -p LiquidPlayer/Services
+          mkdir -p LiquidPlayer/Views
+          mkdir -p LiquidPlayer/Components
+          mkdir -p LiquidPlayer/Assets.xcassets
+
+          cp project.pbxproj LiquidPlayer.xcodeproj/project.pbxproj
+
+          cp LiquidPlayer.xcscheme \
+            LiquidPlayer.xcodeproj/xcshareddata/xcschemes/LiquidPlayer.xcscheme
+
+          cp LiquidPlayerApp.swift LiquidPlayer/
+          cp Track.swift LiquidPlayer/Models/
+
+          cp LibraryStore.swift LiquidPlayer/Services/
+          cp AudioLibraryService.swift LiquidPlayer/Services/
+          cp PlaybackManager.swift LiquidPlayer/Services/
+
+          cp ContentView.swift LiquidPlayer/Views/
+          cp LibraryViews.swift LiquidPlayer/Views/
+          cp PlaylistDetailView.swift LiquidPlayer/Views/
+          cp SearchFavoritesSettings.swift LiquidPlayer/Views/
+          cp PlayerView.swift LiquidPlayer/Views/
+
+          cp LiquidGlass.swift LiquidPlayer/Components/
+          cp Info.plist LiquidPlayer/
+
+          if [ -d Assets.xcassets ]; then
+            cp -R Assets.xcassets/. LiquidPlayer/Assets.xcassets/
+          elif [ -f Contents.json ]; then
+            cp Contents.json LiquidPlayer/Assets.xcassets/Contents.json
+          fi
+
+          echo "Project structure prepared."
+
+      - name: Select Xcode
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project LiquidPlayer.xcodeproj
+
+      - name: Build iOS Simulator app
+        run: |
+          set -o pipefail
+
+          xcodebuild \
+            -project LiquidPlayer.xcodeproj \
+            -scheme LiquidPlayer \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package application
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          APP=$(find build/Build/Products \
+            -name "*.app" -type d -print -quit)
+
+          if [ -z "$APP" ]; then
+            echo "::error::Built application not found"
+            exit 1
+          fi
+
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$APP" LiquidPlayer-Simulator.zip
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiquidPlayer-iOS-Build
+          path: LiquidPlayer-Simulator.zip
+          if-no-files-found: error
+          retention-days: 7
